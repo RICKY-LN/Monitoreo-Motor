@@ -1,0 +1,23 @@
+# Dependencias
+node_modules/
+
+# Configuración y secretos
+.env
+.env.*
+!.env.example
+
+# Salidas y registros
+coverage/
+dist/
+build/
+*.log
+npm-debug.log*
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Material de referencia sincronizado, solo lectura
+/sources/
