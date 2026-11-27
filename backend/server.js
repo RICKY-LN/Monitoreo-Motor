@@ -4,6 +4,7 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import mongoose from 'mongoose';
 import { conectarDB } from './config/db.js';
+import corridaRoutes from './routes/corridaRoutes.js';
 
 // Cargar variables de entorno desde .env
 dotenv.config();
@@ -25,6 +26,9 @@ app.get('/api/health', (req, res) => {
     timestamp: new Date().toISOString()
   });
 });
+
+// Registrar rutas de la API
+app.use('/api', corridaRoutes);
 
 // Iniciar conexión a MongoDB y levantar servidor HTTP
 const iniciarServidor = async () => {
