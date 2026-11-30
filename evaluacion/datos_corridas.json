@@ -1,0 +1,146 @@
+{
+  "descripcion": "Corridas etiquetadas para evaluación comparativa de detectores",
+  "fuente": "ESP-32 Bomba de agua — Lecturas reales",
+  "autor": "Saúl Estrada",
+  "fecha": "2026-11-29",
+  "variables": ["corriente", "temperatura", "vibracionRMS", "flujo"],
+  "nota": "Los datos de ajuste de parámetros no coinciden con estas corridas de evaluación",
+  "corridas": [
+    {
+      "id": "CORR-001",
+      "etiqueta_real": "NORMAL",
+      "comentario": "Operación estable",
+      "lectura": {
+        "corriente": 0.696,
+        "temperatura": 25.0,
+        "vibracionRMS": 0.2105,
+        "flujo": 211.91
+      },
+      "ventanaPrevia": [
+        { "corriente": 0.680, "temperatura": 24.8, "vibracionRMS": 0.2090, "flujo": 212.00 },
+        { "corriente": 0.690, "temperatura": 25.1, "vibracionRMS": 0.2115, "flujo": 211.50 },
+        { "corriente": 0.685, "temperatura": 25.0, "vibracionRMS": 0.2100, "flujo": 212.30 },
+        { "corriente": 0.692, "temperatura": 24.9, "vibracionRMS": 0.2085, "flujo": 211.80 }
+      ]
+    },
+    {
+      "id": "CORR-002",
+      "etiqueta_real": "ANOMALIA",
+      "comentario": "Temperatura fuera de rango — sobrecalentamiento",
+      "lectura": {
+        "corriente": 0.720,
+        "temperatura": 92.5,
+        "vibracionRMS": 0.2200,
+        "flujo": 208.50
+      },
+      "ventanaPrevia": [
+        { "corriente": 0.696, "temperatura": 25.0, "vibracionRMS": 0.2105, "flujo": 211.91 },
+        { "corriente": 0.680, "temperatura": 24.8, "vibracionRMS": 0.2090, "flujo": 212.00 },
+        { "corriente": 0.690, "temperatura": 25.1, "vibracionRMS": 0.2115, "flujo": 211.50 },
+        { "corriente": 0.685, "temperatura": 25.0, "vibracionRMS": 0.2100, "flujo": 212.30 }
+      ]
+    },
+    {
+      "id": "CORR-003",
+      "etiqueta_real": "ANOMALIA_SENSOR",
+      "comentario": "Sensor de temperatura desconectado",
+      "lectura": {
+        "corriente": 0.652,
+        "temperatura": "ERROR DE SENSOR",
+        "vibracionRMS": 0.1996,
+        "flujo": 211.91
+      },
+      "ventanaPrevia": [
+        { "corriente": 0.696, "temperatura": 25.0, "vibracionRMS": 0.2105, "flujo": 211.91 },
+        { "corriente": 0.680, "temperatura": 24.8, "vibracionRMS": 0.2090, "flujo": 212.00 },
+        { "corriente": 0.690, "temperatura": 25.1, "vibracionRMS": 0.2115, "flujo": 211.50 },
+        { "corriente": 0.685, "temperatura": 25.0, "vibracionRMS": 0.2100, "flujo": 212.30 }
+      ]
+    },
+    {
+      "id": "CORR-004",
+      "etiqueta_real": "ANOMALIA",
+      "comentario": "Corriente — sobrecarga",
+      "lectura": {
+        "corriente": 1.850,
+        "temperatura": 26.2,
+        "vibracionRMS": 0.2300,
+        "flujo": 205.00
+      },
+      "ventanaPrevia": [
+        { "corriente": 0.696, "temperatura": 25.0, "vibracionRMS": 0.2105, "flujo": 211.91 },
+        { "corriente": 0.680, "temperatura": 24.8, "vibracionRMS": 0.2090, "flujo": 212.00 },
+        { "corriente": 0.690, "temperatura": 25.1, "vibracionRMS": 0.2115, "flujo": 211.50 },
+        { "corriente": 0.685, "temperatura": 25.0, "vibracionRMS": 0.2100, "flujo": 212.30 }
+      ]
+    },
+    {
+      "id": "CORR-005",
+      "etiqueta_real": "ANOMALIA",
+      "comentario": "Vibración excesiva — desgaste mecánico",
+      "lectura": {
+        "corriente": 0.710,
+        "temperatura": 26.0,
+        "vibracionRMS": 4.5000,
+        "flujo": 210.00
+      },
+      "ventanaPrevia": [
+        { "corriente": 0.696, "temperatura": 25.0, "vibracionRMS": 0.2105, "flujo": 211.91 },
+        { "corriente": 0.680, "temperatura": 24.8, "vibracionRMS": 0.2090, "flujo": 212.00 },
+        { "corriente": 0.690, "temperatura": 25.1, "vibracionRMS": 0.2115, "flujo": 211.50 },
+        { "corriente": 0.685, "temperatura": 25.0, "vibracionRMS": 0.2100, "flujo": 212.30 }
+      ]
+    },
+    {
+      "id": "CORR-006",
+      "etiqueta_real": "ANOMALIA",
+      "comentario": "Flujo bajo — obstrucción",
+      "lectura": {
+        "corriente": 0.680,
+        "temperatura": 25.5,
+        "vibracionRMS": 0.2150,
+        "flujo": 42.30
+      },
+      "ventanaPrevia": [
+        { "corriente": 0.696, "temperatura": 25.0, "vibracionRMS": 0.2105, "flujo": 211.91 },
+        { "corriente": 0.680, "temperatura": 24.8, "vibracionRMS": 0.2090, "flujo": 212.00 },
+        { "corriente": 0.690, "temperatura": 25.1, "vibracionRMS": 0.2115, "flujo": 211.50 },
+        { "corriente": 0.685, "temperatura": 25.0, "vibracionRMS": 0.2100, "flujo": 212.30 }
+      ]
+    },
+    {
+      "id": "CORR-007",
+      "etiqueta_real": "NORMAL",
+      "comentario": "Valor dentro de rango, leve desviación",
+      "lectura": {
+        "corriente": 0.950,
+        "temperatura": 25.3,
+        "vibracionRMS": 0.2120,
+        "flujo": 210.50
+      },
+      "ventanaPrevia": [
+        { "corriente": 0.696, "temperatura": 25.0, "vibracionRMS": 0.2105, "flujo": 211.91 },
+        { "corriente": 0.680, "temperatura": 24.8, "vibracionRMS": 0.2090, "flujo": 212.00 },
+        { "corriente": 0.690, "temperatura": 25.1, "vibracionRMS": 0.2115, "flujo": 211.50 },
+        { "corriente": 0.685, "temperatura": 25.0, "vibracionRMS": 0.2100, "flujo": 212.30 }
+      ]
+    },
+    {
+      "id": "CORR-008",
+      "etiqueta_real": "ANOMALIA",
+      "comentario": "Corriente dentro de umbral pero desviación estadística",
+      "lectura": {
+        "corriente": 1.350,
+        "temperatura": 25.5,
+        "vibracionRMS": 0.2150,
+        "flujo": 210.00
+      },
+      "ventanaPrevia": [
+        { "corriente": 0.696, "temperatura": 25.0, "vibracionRMS": 0.2105, "flujo": 211.91 },
+        { "corriente": 0.680, "temperatura": 24.8, "vibracionRMS": 0.2090, "flujo": 212.00 },
+        { "corriente": 0.690, "temperatura": 25.1, "vibracionRMS": 0.2115, "flujo": 211.50 },
+        { "corriente": 0.685, "temperatura": 25.0, "vibracionRMS": 0.2100, "flujo": 212.30 }
+      ]
+    }
+  ]
+}
