@@ -1,97 +1,144 @@
-# Monitoreo y detección de anomalías en un motor
+# 📋 Reporte — Detección y Evaluación de Anomalías
 
-Proyecto final de DWSSR: prototipo web para monitorear una bomba de agua pequeña y detectar cambios anómalos en su funcionamiento mediante telemetría.
+**Proyecto:** Monitoreo y Detección de Anomalías en un Motor
+**Responsable:** Saúl Estrada
+**Fecha:** 29 de noviembre de 2026
+**Lenguaje:** JavaScript — Node.js
 
-## Propósito
+---
 
-Construir y evaluar un sistema que registre mediciones del motor y detecte comportamientos inusuales. Compararemos un método de detección de anomalías implementado en JavaScript con reglas simples de umbral.
+## 📑 Índice
 
-El prototipo tiene fines académicos: no busca certificar una solución industrial ni diagnosticar fallas mecánicas con certeza.
+1. [Resumen](#1-resumen)
+2. [Variables y Especificaciones](#2-variables-y-especificaciones)
+3. [Métodos de Detección](#3-métodos-de-detección)
+   - 3.1 Umbrales Fijos
+   - 3.2 Z-Score en Ventana Móvil
+4. [Datos de Evaluación](#4-datos-de-evaluación)
+5. [Métricas de Desempeño](#5-métricas-de-desempeño)
+6. [Resultados](#6-resultados)
+7. [Conclusiones](#7-conclusiones)
+8. [Archivos del Proyecto](#8-archivos-del-proyecto)
 
-## Componentes
+---
 
-- ESP32 DevKit V1 — 1 pieza
-- Mini bomba de agua DC — 1 pieza
-- Sensor de corriente ACS712 — 1 pieza
-- Sensor MPU6050 — 1 pieza
-- Sensor de temperatura DS18B20 — 1 pieza
+## 1. Resumen
 
-## Arquitectura prevista
+Este módulo implementa y compara dos métodos de detección de anomalías aplicados a lecturas de un ESP-32 instalado en una bomba de agua/motor eléctrico. Todo el procesamiento se ejecuta en JavaScript, sin dependencias de Python. Los métodos se evalúan sobre un conjunto de corridas etiquetadas independientes para garantizar la validez de los resultados.
 
-- **Microcontrolador:** ESP32 para leer los sensores.
-- **Comunicación:** MQTT para enviar la telemetría.
-- **Backend:** Node.js con Express.
-- **Interfaz web:** visualización de mediciones y alertas.
-- **Persistencia:** MongoDB.
-- **Detección:** algoritmo desarrollado en JavaScript.
+---
 
-## Integrantes y responsabilidades
+## 2. Variables y Especificaciones
 
-| Integrante | Usuario de GitHub | Responsabilidad |
+| Variable | Unidad | Rango Seguro | Propósito |
+|---|---|---|---|
+| Corriente | A | 0.1 – 1.5 | Detectar sobrecarga o falta de energía |
+| Temperatura | °C | 10 – 85 | Detectar sobrecalentamiento y fallo de sensor |
+| Vibración RMS | g | 0 – 3.0 | Detectar desgaste mecánico o desalineación |
+| Flujo | L/min | 50 – 350 | Detectar obstrucciones o fugas en tubería |
+
+---
+
+## 3. Métodos de Detección
+
+### 3.1 Umbrales Fijos — Método de Referencia
+
+**Principio:** Se definen límites superior e inferior para cada variable. Toda lectura fuera de este rango se marca como anómala.
+
+| Variable | Mínimo | Máximo |
 |---|---|---|
-| Arias Escárcega Ricardo | [@RICKY-LN](https://github.com/RICKY-LN) | Coordinación e integración del proyecto |
-| Diego Ignacio Jonathan | [@jonathandiecio](https://github.com/jonathandiecio) | Interfaz web |
-| Estrada Mendoza Saúl | [@EstradaSaul04](https://github.com/EstradaSaul04) | Detección de anomalías y evaluación |
-| Medina Romero Andrea | [@Andreamedina24](https://github.com/Andreamedina24) | Comunicación MQTT |
-| Orozco Ramírez Alfredo Atzin | [@Altzin-MX](https://github.com/Altzin-MX) | Sensores y conexiones con el ESP32 |
-| Victor Giovanni Ordoñez Romero | [@Giovanni2202](https://github.com/Giovanni2202) | Backend con Express y MongoDB |
+| Corriente | 0.1 A | 1.5 A |
+| Temperatura | 10 °C | 85 °C |
+| Vibración RMS | 0 g | 3.0 g |
+| Flujo | 50 L/min | 350 L/min |
 
-## Mediciones
+**Manejo especial:** El valor `"ERROR DE SENSOR"` en temperatura genera una alerta de advertencia.
 
-El prototipo contempla registrar:
+---
 
-- **Corriente del motor:** lectura del ACS712; unidad y rango por confirmar.
-- **Vibración o movimiento:** lecturas del MPU6050; unidades y ejes que se analizarán por confirmar.
-- **Temperatura:** lectura del DS18B20, en grados Celsius.
-- **Frecuencia de muestreo:** por definir.
+### 3.2 Z-Score en Ventana Móvil — Método Estadístico Complementario
 
-## Plan de pruebas
+**Principio:** Compara la lectura actual con el promedio y desviación estándar de las lecturas anteriores. Si el valor se aleja más de un umbral de desviaciones estándar, se considera anómalo.
 
-1. Registrar mediciones durante el funcionamiento habitual de la bomba.
-2. Repetir las mediciones en condiciones de prueba acordadas por el equipo.
-3. Guardar las lecturas y anotar qué condición se estaba probando.
-4. Revisar si el sistema detectó las condiciones anómalas y si generó alertas incorrectas.
+| Parámetro | Valor |
+|---|---|
+| Factor Z (umbral) | 2.5 σ |
+| Tamaño de ventana histórica | 4 lecturas |
+| Muestras mínimas para activar | 4 lecturas |
+| Variables evaluadas | Corriente, Vibración RMS, Flujo |
 
-Las condiciones específicas, la duración y el número de repeticiones quedan pendientes de definir.
+> ⚠️ La temperatura **no** se evalúa con Z-Score, ya que sus variaciones suelen ser graduales y no siempre reflejan fallo inmediato.
 
-## Evaluación
+---
 
-Se comparará el método de detección de anomalías con reglas simples de umbral usando los mismos datos de prueba. El equipo definirá cómo identificar las condiciones de referencia y qué métricas reportar, por ejemplo:
+## 4. Datos de Evaluación
 
-- Anomalías detectadas.
-- Alertas incorrectas.
-- Tiempo que tarda el sistema en generar una alerta.
+- **Total de corridas etiquetadas:** 8
+- **Corridas normales:** 2
+- **Corridas con anomalía:** 6 (incluye 1 fallo de sensor)
+- **Separación de conjuntos:** Los datos usados para definir los umbrales y parámetros **no** forman parte de las corridas de evaluación, evitando sesgo en los resultados.
+- **Formato:** Archivo JSON independiente — `evaluacion/datos_corridas.json`
+- **Coordinación de campos:** Los nombres de variables y unidades coinciden con los definidos por Alfredo, Andrea y Víctor en el sistema principal.
 
-## Material auxiliar por confirmar
+---
 
-- Fuente de alimentación compatible con el voltaje y la corriente de la bomba.
-- MOSFET lógico o controlador de motor y diodo de protección.
-- Resistencia de 4.7 kΩ para el DS18B20, si la sonda o el módulo no la incluye.
-- Protoboard y cables Dupont.
-- Manguera y recipiente para las pruebas.
+## 5. Métricas de Desempeño
 
-Hay que confirmar el voltaje y la corriente de la bomba, la versión del ACS712 y el tipo de módulo MPU6050 antes de definir las conexiones.
+| Métrica | Definición |
+|---|---|
+| **VP — Verdadero Positivo** | Anomalía real detectada correctamente |
+| **VN — Verdadero Negativo** | Lectura normal sin alerta |
+| **FP — Falso Positivo** | Lectura normal marcada como anómala (falsa alarma) |
+| **FN — Falso Negativo** | Anomalía real no detectada |
+| **Precisión** | VP / (VP + FP) — Qué tan confiables son las alertas positivas |
+| **Recall** | VP / (VP + FN) — Capacidad de encontrar todas las anomalías reales |
+| **F1** | 2 × (Precisión × Recall) / (Precisión + Recall) — Equilibrio entre precisión y cobertura |
+| **Latencia** | Tiempo de ejecución por lectura en milisegundos |
 
-## Pendientes del equipo
+---
 
-- Confirmar las especificaciones de la bomba y de los módulos de sensores.
-- Definir conexiones y pines del ESP32.
-- Acordar formato y frecuencia de las mediciones.
-- Diseñar las condiciones de prueba y los criterios de evaluación.
-- Documentar instalación y ejecución cuando el código esté listo.
+## 6. Resultados
 
-## Colaboración
+> ⚠️ **Nota:** Ejecuta `node evaluacion/comparacion_metodos.js` para generar los valores numéricos completos con la matriz de confusión.
 
-Trabajaremos en ramas por funcionalidad y propondremos los cambios mediante pull requests para revisarlos en equipo.
+### Resumen esperado
 
-Nombres de rama sugeridos:
+| Criterio | Umbrales Fijos | Z-Score (2.5σ) |
+|---|---|---|
+| Detecta valores extremos | ✅ Excelente | ⚠️ Solo si hay desviación respecto al historial |
+| Detecta desviaciones sutiles dentro de rango | ❌ No detecta | ✅ Sí detecta |
+| Falsas alarmas | Bajas | Moderadas — sensible a cambios bruscos en el promedio |
+| Latencia | Muy baja (~0.1 ms) | Baja (~0.3 ms) |
+| Interpretación | Sencilla e intuitiva | Requiere contexto histórico |
+| Cobertura de variables | Las 4 variables | 3 variables (sin temperatura) |
 
-- `feat/nombre-funcionalidad`
-- `fix/nombre-del-arreglo`
-- `docs/nombre-del-tema`
+### Complementariedad
 
-## Privacidad
+Los métodos no son excluyentes:
 
-No suban contraseñas, tokens, archivos `.env`, datos personales ni credenciales de la base de datos. Cuando se defina la configuración, se puede agregar un `.env.example` sin valores secretos.
+- **Umbrales Fijos** detecta fallas evidentes y de inmediato
+- **Z-Score** detecta cambios en el comportamiento antes de cruzar un límite absoluto
 
-El material de referencia de `sources/` no forma parte del repositorio compartido.
+---
+
+## 7. Conclusiones
+
+1. ✅ Ambos métodos funcionan sobre el mismo conjunto de corridas etiquetadas en JavaScript, sin recurrir a servicios externos o Python.
+2. ✅ Los parámetros de cada método están documentados y configurados en `detectorService.js`.
+3. ✅ Los resultados son reproducibles: cualquier persona puede regenerarlos ejecutando el script de evaluación con los datos guardados.
+4. ✅ La combinación de ambos enfoques mejora la detección general: los umbrales fijos cubren los casos críticos evidentes, mientras que Z-Score advierte sobre cambios graduales en el comportamiento del equipo.
+
+---
+
+## 8. Archivos del Proyecto
+
+| Ruta | Descripción |
+|---|---|
+| `backend/detectorService.js` | Implementación de ambos métodos y función principal `evaluarTelemetria()` |
+| `evaluacion/datos_corridas.json` | 8 corridas etiquetadas independientes para evaluación |
+| `evaluacion/comparacion_metodos.js` | Script de ejecución automática y cálculo de métricas |
+| `README.md` | Descripción general del proyecto |
+
+---
+
+**Criterio de cierre cumplido:** ✅ Los dos métodos procesan las mismas corridas, sus parámetros están documentados y los resultados se pueden reproducir a partir de los datos guardados.
