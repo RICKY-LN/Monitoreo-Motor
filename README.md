@@ -95,3 +95,10 @@ Nombres de rama sugeridos:
 No suban contraseñas, tokens, archivos `.env`, datos personales ni credenciales de la base de datos. Cuando se defina la configuración, se puede agregar un `.env.example` sin valores secretos.
 
 El material de referencia de `sources/` no forma parte del repositorio compartido.
+
+
+## Avance en `feat/ingesta-telemetria-mongo`
+
+- **Configuración MQTT y variables de entorno (`backend/mqtt/mqttClient.js`, `backend/.env.example`):** cliente MQTT en Node.js (ES Modules) con reconexión automática, manejo de eventos (`connect`, `reconnect`, `offline`, `error`) y variables configurables (`MQTT_BROKER_URL`, `MQTT_TOPIC_TELEMETRIA`, `MQTT_TOPIC_ESTADO`, credenciales y `MQTT_CLIENT_ID`).
+- **Validación y normalización de telemetría (`backend/mqtt/telemetryParser.js`):** suscripción a los *topics* de telemetría y estado, validación de JSON y lecturas numéricas (`corriente`, `vibracion`, `temperatura`), y normalización de `motor_id`, `timestamp_ms` y `lecturas` descartando mensajes inválidos sin detener el servicio.
+- **Integración con persistencia y flujo en tiempo real (`backend/mqtt/mqttService.js`):** conexión de las lecturas válidas con `procesarTelemetria` (`backend/services/telemetriaService.js`) para guardar en MongoDB, evaluar anomalías y emitir hacia el tablero web.
