@@ -39,3 +39,32 @@ La cantidad y los modelos definitivos deberán verificarse con los componentes f
 
 -Fuente de alimentación adecuada para la bomba.
 
+
+# Materiales y herramientas Fisico
+
+## Microcontrolador
+
+![ESP32 DevKit V1](imagenes/ESP32.jpg)
+
+## Sensores utilizados
+
+### Sensor de corriente ACS712
+![ACS712](imagenes/ACS712.jpg)
+
+### Sensor de temperatura DS18B20
+![DS18B20](imagenes/DS18B20.jpg)
+
+### Sensor de vibración MPU6050
+![MPU6050](imagenes/MPU6050.jpg)
+
+### Sensor de flujo YF-S201
+![YF-S201](imagenes/YF-S201.jpg)
+
+## Herramientas de desarrollo
+
+### Arduino IDE
+![Arduino IDE](imagenes/ArduinoIDE.jpg)
+
+## Montaje electrónico de referencia
+
+![Prototipo ESP32](imagenes/prototipo.jpg)

@@ -47,3 +47,21 @@ En la carpeta `imagenes` se agregarán fotografías, capturas de pantalla y GIF 
 ## Estado del proyecto
 
 En desarrollo: pendiente de completar y validar las pruebas experimentales de los sensores y la comunicación MQTT.
+
+
+## Mi participación en el proyecto
+
+Mi participación en el proyecto consistió en documentar y describir las herramientas, componentes y sensores utilizados en el prototipo de monitoreo de motor. Me encargué de explicar la función de cada elemento, el proceso de conexión con el ESP32 y la manera en que los sensores contribuyen al funcionamiento del sistema.
+
+También realicé la elaboración de tablas técnicas, documentación de conexiones, descripción de pruebas y organización de imágenes y evidencias en el repositorio de GitHub, con el objetivo de facilitar la comprensión del armado, funcionamiento y estructura del prototipo.
+
+### Actividades realizadas
+
+- Identificación y documentación de los materiales, herramientas y sensores.
+- Descripción de la función de cada componente dentro del sistema.
+- Documentación del proceso de conexión de los sensores con el ESP32.
+- Elaboración de tablas de conexiones y especificaciones técnicas.
+- Documentación de pruebas y procedimientos de calibración.
+- Organización de imágenes y evidencias del proyecto.
+- Elaboración y estructuración de archivos Markdown en GitHub.
+
