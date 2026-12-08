@@ -1,4 +1,3 @@
-@'
 # Sistema web para monitoreo y detección de anomalías en un motor
 
 Proyecto final de la asignatura **Desarrollo Web con Sistemas de Software (DWSSR)**. Consiste en desarrollar un prototipo IoT para monitorear el funcionamiento de una pequeña bomba de agua mediante un ESP32, sensores electrónicos, comunicación MQTT y una aplicación web.
