@@ -1,97 +1,78 @@
-# Monitoreo y detección de anomalías en un motor
+@'
+# Sistema web para monitoreo y detección de anomalías en un motor
 
-Proyecto final de DWSSR: prototipo web para monitorear una bomba de agua pequeña y detectar cambios anómalos en su funcionamiento mediante telemetría.
+Proyecto final de la asignatura **Desarrollo Web con Sistemas de Software (DWSSR)**. Consiste en desarrollar un prototipo IoT para monitorear el funcionamiento de una pequeña bomba de agua mediante un ESP32, sensores electrónicos, comunicación MQTT y una aplicación web.
 
-## Propósito
+El sistema recopila mediciones, las transmite a un servidor y las almacena en MongoDB para facilitar su consulta y análisis.
 
-Construir y evaluar un sistema que registre mediciones del motor y detecte comportamientos inusuales. Compararemos un método de detección de anomalías implementado en JavaScript con reglas simples de umbral.
+## Objetivo
 
-El prototipo tiene fines académicos: no busca certificar una solución industrial ni diagnosticar fallas mecánicas con certeza.
+Desarrollar un sistema web capaz de monitorear variables relacionadas con el funcionamiento de un motor pequeño y sentar las bases para detectar comportamientos anómalos.
 
-## Componentes
+También se busca comparar un método de detección de anomalías implementado en JavaScript con un sistema tradicional basado en umbrales.
 
-- ESP32 DevKit V1 — 1 pieza
-- Mini bomba de agua DC — 1 pieza
-- Sensor de corriente ACS712 — 1 pieza
-- Sensor MPU6050 — 1 pieza
-- Sensor de temperatura DS18B20 — 1 pieza
+El prototipo tiene fines académicos y no pretende sustituir equipos industriales de supervisión ni certificar diagnósticos mecánicos.
 
-## Arquitectura prevista
+## Tecnologías utilizadas
 
-- **Microcontrolador:** ESP32 para leer los sensores.
-- **Comunicación:** MQTT para enviar la telemetría.
-- **Backend:** Node.js con Express.
-- **Interfaz web:** visualización de mediciones y alertas.
-- **Persistencia:** MongoDB.
-- **Detección:** algoritmo desarrollado en JavaScript.
+| Tecnología | Función |
+|---|---|
+| ESP32 DevKit V1 | Lectura y procesamiento de sensores |
+| Arduino / PlatformIO | Desarrollo y carga del firmware |
+| C++ | Programación del ESP32 |
+| MQTT | Comunicación de telemetría |
+| Mosquitto | Servidor MQTT |
+| Node.js | Entorno de ejecución del backend |
+| Express | Desarrollo de la API |
+| MongoDB | Almacenamiento de mediciones |
+| Mongoose | Modelado y conexión con MongoDB |
+| Vite | Herramienta de desarrollo frontend |
+| Tailwind CSS | Estilos de la interfaz web |
+| JavaScript | Lógica de la aplicación y detección de anomalías |
 
-## Integrantes y responsabilidades
+## Componentes electrónicos
 
-| Integrante | Usuario de GitHub | Responsabilidad |
-|---|---|---|
-| Arias Escárcega Ricardo | [@RICKY-LN](https://github.com/RICKY-LN) | Coordinación e integración del proyecto |
-| Diego Ignacio Jonathan | [@jonathandiecio](https://github.com/jonathandiecio) | Interfaz web |
-| Estrada Mendoza Saúl | [@EstradaSaul04](https://github.com/EstradaSaul04) | Detección de anomalías y evaluación |
-| Medina Romero Andrea | [@Andreamedina24](https://github.com/Andreamedina24) | Comunicación MQTT |
-| Orozco Ramírez Alfredo Atzin | [@Altzin-MX](https://github.com/Altzin-MX) | Sensores y conexiones con el ESP32 |
-| Victor Giovanni Ordoñez Romero | [@Giovanni2202](https://github.com/Giovanni2202) | Backend con Express y MongoDB |
+| Componente | Función |
+|---|---|
+| ESP32 DevKit V1 | Microcontrolador principal |
+| Mini bomba de agua DC | Motor que se desea monitorear |
+| ACS712 | Medición de corriente eléctrica |
+| DHT11 | Medición de temperatura y humedad |
+| HC-SR04 | Medición de distancia |
+| Sensor de flujo de agua | Medición del flujo de agua |
 
-## Mediciones
+## Arquitectura del sistema
 
-El prototipo contempla registrar:
+El proyecto utiliza una arquitectura IoT dividida en las siguientes etapas:
 
-- **Corriente del motor:** lectura del ACS712; unidad y rango por confirmar.
-- **Vibración o movimiento:** lecturas del MPU6050; unidades y ejes que se analizarán por confirmar.
-- **Temperatura:** lectura del DS18B20, en grados Celsius.
-- **Frecuencia de muestreo:** por definir.
+1. **Adquisición de datos:** el ESP32 obtiene las mediciones de los sensores.
+2. **Comunicación:** los datos se envían mediante MQTT al servidor Mosquitto.
+3. **Backend:** Node.js y Express reciben y procesan la información.
+4. **Almacenamiento:** MongoDB conserva los registros de telemetría.
+5. **Interfaz web:** permite trabajar con la información recopilada.
+6. **Detección de anomalías:** se contempla analizar las mediciones mediante algoritmos en JavaScript y compararlas con umbrales establecidos.
 
-## Plan de pruebas
+### Diagrama general
 
-1. Registrar mediciones durante el funcionamiento habitual de la bomba.
-2. Repetir las mediciones en condiciones de prueba acordadas por el equipo.
-3. Guardar las lecturas y anotar qué condición se estaba probando.
-4. Revisar si el sistema detectó las condiciones anómalas y si generó alertas incorrectas.
-
-Las condiciones específicas, la duración y el número de repeticiones quedan pendientes de definir.
-
-## Evaluación
-
-Se comparará el método de detección de anomalías con reglas simples de umbral usando los mismos datos de prueba. El equipo definirá cómo identificar las condiciones de referencia y qué métricas reportar, por ejemplo:
-
-- Anomalías detectadas.
-- Alertas incorrectas.
-- Tiempo que tarda el sistema en generar una alerta.
-
-## Material auxiliar por confirmar
-
-- Fuente de alimentación compatible con el voltaje y la corriente de la bomba.
-- MOSFET lógico o controlador de motor y diodo de protección.
-- Resistencia de 4.7 kΩ para el DS18B20, si la sonda o el módulo no la incluye.
-- Protoboard y cables Dupont.
-- Manguera y recipiente para las pruebas.
-
-Hay que confirmar el voltaje y la corriente de la bomba, la versión del ACS712 y el tipo de módulo MPU6050 antes de definir las conexiones.
-
-## Pendientes del equipo
-
-- Confirmar las especificaciones de la bomba y de los módulos de sensores.
-- Definir conexiones y pines del ESP32.
-- Acordar formato y frecuencia de las mediciones.
-- Diseñar las condiciones de prueba y los criterios de evaluación.
-- Documentar instalación y ejecución cuando el código esté listo.
-
-## Colaboración
-
-Trabajaremos en ramas por funcionalidad y propondremos los cambios mediante pull requests para revisarlos en equipo.
-
-Nombres de rama sugeridos:
-
-- `feat/nombre-funcionalidad`
-- `fix/nombre-del-arreglo`
-- `docs/nombre-del-tema`
-
-## Privacidad
-
-No suban contraseñas, tokens, archivos `.env`, datos personales ni credenciales de la base de datos. Cuando se defina la configuración, se puede agregar un `.env.example` sin valores secretos.
-
-El material de referencia de `sources/` no forma parte del repositorio compartido.
+```text
+Sensores electrónicos
+        |
+        v
+    ESP32 DevKit
+        |
+        v
+       MQTT
+    Mosquitto
+        |
+        v
+ Node.js + Express
+        |
+        v
+     MongoDB
+        |
+        v
+   Aplicación web
+        |
+        v
+ Análisis de mediciones
+ y detección de anomalías
